@@ -1,0 +1,36 @@
+import { Fraunces, Inter } from "next/font/google";
+import "./globals.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+export const metadata = {
+  title: "Shifa Medical Complex Puran, Shangla | Your health is our priority",
+  description:
+    "Shifa Medical Complex Puran, Shangla. Specialist consultations, diagnostics, inpatient care and 24/7 emergency. Established 2023.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+      <body className="min-h-full bg-white text-slate-700 antialiased">
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+        <WhatsAppButton />
+      </body>
+    </html>
+  );
+}
