@@ -12,11 +12,13 @@ export default function Services() {
   return (
     <section id="services" className="border-y border-slate-200 bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <Reveal>
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-700">Medical expertise</p>
           <h2 className="font-display text-4xl text-navy sm:text-5xl">Care for every stage of life.</h2>
           <p className="mt-4 text-slate-500">Explore the hospital&apos;s specialties and find the right consultant. Please confirm current availability before visiting.</p>
         </div>
+        </Reveal>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <Reveal key={s.name} delay={(i % 3) * 0.08}>

@@ -25,7 +25,7 @@ export default function Navbar() {
       </div>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="#top" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <Image src="/images/logo.jpg" alt="Shifa Medical Complex logo" width={44} height={44} className="h-11 w-11 rounded-full border border-slate-200 bg-white object-contain" />
             <span className="leading-tight">
               <b className="block text-base text-navy sm:text-lg">Shifa Medical Complex</b>
@@ -38,7 +38,7 @@ export default function Navbar() {
               <div className="absolute left-0 top-full z-50 hidden w-[520px] border border-slate-200 bg-white p-6 shadow-xl group-hover:block">
                 <div className="grid grid-cols-2 gap-3 text-sm font-normal">
                   {SERVICES.slice(0, 8).map((s) => (
-                    <Link key={s.name} href="#services" className="block py-1">
+                    <Link key={s.name} href="/#services" className="block py-1">
                       <b className="block text-navy">{s.name}</b>
                       <span className="text-xs text-slate-500">{s.description}</span>
                     </Link>
@@ -46,19 +46,20 @@ export default function Navbar() {
                 </div>
                 <div className="mt-5 flex items-center justify-between border-t border-slate-200 pt-4">
                   <span className="text-sm text-slate-500">Emergency open 24/7</span>
-                  <Link href="#booking" className="bg-navy px-4 py-2 text-sm font-semibold text-white">
+                  <Link href="/#booking" className="bg-navy px-4 py-2 text-sm font-semibold text-white">
                     Book appointment
                   </Link>
                 </div>
               </div>
             </div>
-            <Link href="#services">Services</Link>
-            <Link href="#doctors">Doctors</Link>
-            <Link href="#facilities">Facilities</Link>
-            <Link href="#patient-guide">Patient Guide</Link>
-            <Link href="#contact">Contact</Link>
+            <Link href="/#services">Services</Link>
+            <Link href="/#doctors">Doctors</Link>
+            <Link href="/#facilities">Facilities</Link>
+            <Link href="/scroll-world">Scroll tour</Link>
+            <Link href="/#patient-guide">Patient Guide</Link>
+            <Link href="/#contact">Contact</Link>
           </nav>
-          <Link href="#booking" className="hidden bg-navy px-5 py-3 text-sm font-semibold text-white sm:inline-block">
+          <Link href="/#booking" className="hidden bg-navy px-5 py-3 text-sm font-semibold text-white sm:inline-block">
             Book appointment
           </Link>
           <button
@@ -71,12 +72,13 @@ export default function Navbar() {
         </div>
         {open && (
           <div className="space-y-3 border-t border-slate-200 px-6 py-4 text-sm font-semibold lg:hidden">
-            <Link className="block" href="#services" onClick={() => setOpen(false)}>Services</Link>
-            <Link className="block" href="#doctors" onClick={() => setOpen(false)}>Doctors</Link>
-            <Link className="block" href="#facilities" onClick={() => setOpen(false)}>Facilities</Link>
-            <Link className="block" href="#patient-guide" onClick={() => setOpen(false)}>Patient Guide</Link>
-            <Link className="block" href="#booking" onClick={() => setOpen(false)}>Book appointment</Link>
-            <Link className="block" href="#contact" onClick={() => setOpen(false)}>Contact</Link>
+            <Link className="block" href="/#services" onClick={() => setOpen(false)}>Services</Link>
+            <Link className="block" href="/#doctors" onClick={() => setOpen(false)}>Doctors</Link>
+            <Link className="block" href="/#facilities" onClick={() => setOpen(false)}>Facilities</Link>
+            <Link className="block" href="/scroll-world" onClick={() => setOpen(false)}>Scroll tour</Link>
+            <Link className="block" href="/#patient-guide" onClick={() => setOpen(false)}>Patient Guide</Link>
+            <Link className="block" href="/#booking" onClick={() => setOpen(false)}>Book appointment</Link>
+            <Link className="block" href="/#contact" onClick={() => setOpen(false)}>Contact</Link>
           </div>
         )}
       </header>

@@ -14,6 +14,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Left/right scroll reveals translate elements sideways before they settle;
+   clip (not hidden) prevents a horizontal scrollbar without creating a
+   scroll container, so the sticky navbar keeps working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: #ffffff;
   color: #334155;
@@ -31,6 +39,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .animate-\[marquee_30s_linear_infinite\] { animation: none !important; }
 }
 
@@ -38,14 +47,6 @@ body {
   font-size: clamp(48px, 11vw, 170px);
   line-height: 0.85;
   letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
-}
-
-.wordmark-sub {
-  font-size: clamp(16px, 3.2vw, 44px);
-  line-height: 1;
-  letter-spacing: 0.18em;
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
 }

@@ -38,4 +38,3 @@ Only verified / user-supplied hospital facts are used. No invented
 testimonials, prices, visiting hours or success stories. Booking sends the
 form on WhatsApp to 0346 8877806 — staff must confirm, the form alone does
 not confirm an appointment.
-# SMCPURAN

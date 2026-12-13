@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CONTACT, DOCTORS, SERVICES, TIME_SLOTS } from "../data/hospital";
+import { Parallax, Reveal } from "./motion";
 
 export default function Booking() {
   const [time, setTime] = useState("");
@@ -10,6 +11,14 @@ export default function Booking() {
   const [today, setToday] = useState("");
   useEffect(() => {
     setToday(new Date().toISOString().slice(0, 10));
+    try {
+      const preselected = sessionStorage.getItem("shifaSelectedDoctor");
+      if (preselected) {
+        const select = document.getElementById("bookingSelect");
+        if (select) select.value = preselected;
+        sessionStorage.removeItem("shifaSelectedDoctor");
+      }
+    } catch {}
   }, []);
 
   function submit(e) {
@@ -31,6 +40,7 @@ export default function Booking() {
   return (
     <section id="booking" className="border-y border-slate-200 bg-slate-50">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
+        <Reveal from="left">
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-700">Book an appointment</p>
           <h2 className="font-display text-4xl leading-tight text-navy sm:text-5xl">Book online in under a minute.</h2>
@@ -40,9 +50,15 @@ export default function Booking() {
             <li className="flex gap-3"><span className="font-bold text-teal-700">✓</span> Staff confirm your appointment, it is not confirmed by the form alone</li>
             <li className="flex gap-3"><span className="font-bold text-teal-700">✓</span> For urgent needs, call {CONTACT.phoneDisplay}, do not use this form</li>
           </ul>
-          <Image src="/images/gallery-inpatient.webp" alt="Shifa Medical Complex inpatient ward" width={1200} height={600} className="mt-8 h-64 w-full border border-slate-200 object-cover" />
+          <div className="mt-8 overflow-hidden border border-slate-200">
+            <Parallax amount={14}>
+              <Image src="/images/hero.webp" alt="Shifa Medical Complex building and entrance in Puran, Shangla" width={1200} height={600} className="h-64 w-full scale-110 object-cover" />
+            </Parallax>
+          </div>
         </div>
-        <form onSubmit={submit} className="border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        </Reveal>
+        <Reveal from="right" delay={0.12}>
+        <form onSubmit={submit} className="h-full border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <label className="mb-1 block text-sm font-semibold">Your name
             <input name="patient" required maxLength={100} className="mt-1 w-full border border-slate-300 px-4 py-3 font-normal outline-none focus:border-teal-700" />
           </label>
@@ -84,6 +100,7 @@ export default function Booking() {
           </p>
           {status && <p className="mt-3 text-sm text-teal-700" role="status">{status}</p>}
         </form>
+        </Reveal>
       </div>
     </section>
   );

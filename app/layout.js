@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import { BackToTop, ScrollProgress } from "./components/motion";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -26,10 +27,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="min-h-full bg-white text-slate-700 antialiased">
+        <ScrollProgress />
         <Navbar />
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
+        <BackToTop />
       </body>
     </html>
   );

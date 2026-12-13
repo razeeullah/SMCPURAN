@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { NumberTicker, Reveal, WordFadeIn } from "./motion";
+import { NumberTicker, Parallax, Reveal, WordFadeIn } from "./motion";
 
 export default function Stats() {
   return (
@@ -21,8 +21,12 @@ export default function Stats() {
           <div className="border border-slate-200 p-4"><b className="font-display block text-2xl text-navy"><NumberTicker value={30} /></b><span className="text-xs text-slate-500">Licensed beds</span></div>
         </div>
       </Reveal>
-      <Reveal delay={0.15}>
-        <Image src="/images/reception.webp" alt="Shifa Medical Complex reception" width={1200} height={800} className="h-[420px] w-full border border-slate-200 object-cover" />
+      <Reveal delay={0.15} from="right">
+        <div className="overflow-hidden border border-slate-200">
+          <Parallax amount={20}>
+            <Image src="/images/reception.webp" alt="Shifa Medical Complex reception" width={1200} height={800} className="h-[420px] w-full scale-110 object-cover" />
+          </Parallax>
+        </div>
       </Reveal>
     </section>
   );
