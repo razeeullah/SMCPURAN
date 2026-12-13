@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CONTACT, DOCTORS, SERVICES, TIME_SLOTS } from "../data/hospital";
 import { Parallax, Reveal } from "./motion";
@@ -8,9 +8,11 @@ import { Parallax, Reveal } from "./motion";
 export default function Booking() {
   const [time, setTime] = useState("");
   const [status, setStatus] = useState("");
-  const [today, setToday] = useState("");
+  const dateRef = useRef(null);
   useEffect(() => {
-    setToday(new Date().toISOString().slice(0, 10));
+    if (dateRef.current) {
+      dateRef.current.min = new Date().toISOString().slice(0, 10);
+    }
     try {
       const preselected = sessionStorage.getItem("shifaSelectedDoctor");
       if (preselected) {
@@ -52,7 +54,7 @@ export default function Booking() {
           </ul>
           <div className="mt-8 overflow-hidden border border-slate-200">
             <Parallax amount={14}>
-              <Image src="/images/hero.webp" alt="Shifa Medical Complex building and entrance in Puran, Shangla" width={1200} height={600} className="h-64 w-full scale-110 object-cover" />
+              <Image src="/images/hero.webp" alt="Shifa Medical Complex building and entrance in Puran, Shangla" width={1200} height={600} sizes="(min-width: 1024px) 50vw, 100vw" className="h-64 w-full scale-110 object-cover" />
             </Parallax>
           </div>
         </div>
@@ -74,7 +76,7 @@ export default function Booking() {
           </label>
           <div className="mt-4 grid grid-cols-2 gap-4">
             <label className="block text-sm font-semibold">Preferred date
-              <input name="date" type="date" min={today} required className="mt-1 w-full border border-slate-300 px-4 py-3 font-normal outline-none focus:border-teal-700" />
+              <input ref={dateRef} name="date" type="date" required className="mt-1 w-full border border-slate-300 px-4 py-3 font-normal outline-none focus:border-teal-700" />
             </label>
             <label className="block text-sm font-semibold">Preferred time
               <select name="time" value={time} onChange={(e) => setTime(e.target.value)} required className="mt-1 w-full border border-slate-300 px-4 py-3 font-normal outline-none focus:border-teal-700">

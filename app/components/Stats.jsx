@@ -24,7 +24,7 @@ export default function Stats() {
       <Reveal delay={0.15} from="right">
         <div className="overflow-hidden border border-slate-200">
           <Parallax amount={20}>
-            <Image src="/images/reception.webp" alt="Shifa Medical Complex reception" width={1200} height={800} className="h-[420px] w-full scale-110 object-cover" />
+            <Image src="/images/reception.webp" alt="Shifa Medical Complex reception" width={1200} height={800} sizes="(min-width: 1024px) 50vw, 100vw" className="h-[420px] w-full scale-110 object-cover" />
           </Parallax>
         </div>
       </Reveal>

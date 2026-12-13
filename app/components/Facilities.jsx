@@ -31,6 +31,7 @@ export default function Facilities() {
                     alt={`${g.caption} at Shifa Medical Complex`}
                     width={800}
                     height={500}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="h-56 w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                   />
                 </div>

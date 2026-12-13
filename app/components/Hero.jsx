@@ -9,23 +9,42 @@ import { BlurReveal, TextRotate, WordFadeIn, useHeroScale } from "./motion";
 export default function Hero() {
   const [query, setQuery] = useState("");
   const { ref, scale, opacity } = useHeroScale();
-  function search(e) {
-    e.preventDefault();
+  function runDoctorSearch(term) {
+    setQuery(term);
     const input = document.getElementById("doctorSearch");
     if (input) {
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-      setter.call(input, query);
+      setter.call(input, term);
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }
     document.getElementById("doctors")?.scrollIntoView({ behavior: "smooth" });
   }
+  function search(e) {
+    e.preventDefault();
+    runDoctorSearch(query);
+  }
   return (
     <section id="top" ref={ref} className="relative overflow-hidden bg-navy text-white">
       <motion.div style={{ scale }} className="absolute inset-0">
-        <Image src="/images/hero.webp" alt="Shifa Medical Complex entrance in the mountains of Shangla" fill priority className="object-cover" />
+        <Image
+          src="/images/hero.webp"
+          alt="Shifa Medical Complex entrance in the mountains of Shangla"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          className="object-cover object-[65%_20%] contrast-[1.03] saturate-[1.05]"
+        />
       </motion.div>
-      <motion.div style={{ opacity }} className="absolute inset-0 bg-navy" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/20" />
+      <motion.div style={{ opacity }} className="pointer-events-none absolute inset-0 bg-navy" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/70 via-45% to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy/85 to-transparent"
+      />
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[.22em] text-teal-200">Specialist healthcare in Puran, Shangla</p>
         <h1 className="font-display max-w-3xl text-5xl leading-[.98] sm:text-7xl">
@@ -60,7 +79,19 @@ export default function Hero() {
           />
           <button type="submit" className="shrink-0 bg-white px-5 py-2 font-semibold text-navy">Search</button>
         </form>
-        <p className="mt-3 text-xs text-slate-300">Popular: Cardiology, Pediatrics, Gynecology, Laboratory</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <span>Popular:</span>
+          {["Cardiology", "Pediatrics", "Gynecology", "Laboratory"].map((term) => (
+            <button
+              key={term}
+              type="button"
+              onClick={() => runDoctorSearch(term)}
+              className="border border-white/25 bg-white/5 px-2.5 py-1 text-white transition hover:border-teal-300 hover:bg-white/15"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-sm">
           <span><b className="font-display block text-2xl">2023</b>Established</span>
           <span><b className="font-display block text-2xl">10,000+</b>Patients served</span>

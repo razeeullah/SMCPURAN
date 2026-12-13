@@ -11,7 +11,7 @@ export default function Trust() {
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
             On 1 November 2026, Dawn reported that a woman gave birth to five babies, three boys and two girls, at Shifa Medical Complex in Banglay, Puran. Mother and babies were in good health.
           </p>
-          <a className="mt-5 inline-block text-sm font-semibold underline underline-offset-4" href="https://www.dawn.com/news/2041262">Read the Dawn report, 1 Nov 2026</a>
+          <a className="mt-5 inline-block text-sm font-semibold underline underline-offset-4" href="https://www.dawn.com/news/2041262" target="_blank" rel="noopener noreferrer">Read the Dawn report, 1 Nov 2026</a>
         </div>
       </Reveal>
       <Reveal delay={0.1}>

@@ -3,10 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CONTACT, SERVICES } from "../data/hospital";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isTour = pathname === "/scroll-world";
   return (
     <>
       <div className="bg-navy text-white text-xs sm:text-sm">
@@ -18,7 +21,7 @@ export default function Navbar() {
             </a>
           </span>
           <span className="hidden text-slate-300 sm:block">Puran, Shangla, Khyber Pakhtunkhwa</span>
-          <a className="underline underline-offset-2" href={CONTACT.facebook}>
+          <a className="underline underline-offset-2" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">
             Facebook
           </a>
         </div>
@@ -32,10 +35,10 @@ export default function Navbar() {
               <small className="block text-[10px] uppercase tracking-[.2em] text-slate-500">Puran, Shangla</small>
             </span>
           </Link>
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
             <div className="group relative">
-              <button className="py-2">Departments</button>
-              <div className="absolute left-0 top-full z-50 hidden w-[520px] border border-slate-200 bg-white p-6 shadow-xl group-hover:block">
+              <button type="button" className="py-2">Departments</button>
+              <div className="absolute left-0 top-full z-50 hidden w-[520px] border border-slate-200 bg-white p-6 shadow-xl group-hover:block group-focus-within:block">
                 <div className="grid grid-cols-2 gap-3 text-sm font-normal">
                   {SERVICES.slice(0, 8).map((s) => (
                     <Link key={s.name} href="/#services" className="block py-1">
@@ -55,7 +58,7 @@ export default function Navbar() {
             <Link href="/#services">Services</Link>
             <Link href="/#doctors">Doctors</Link>
             <Link href="/#facilities">Facilities</Link>
-            <Link href="/scroll-world">Scroll tour</Link>
+            <Link href="/scroll-world" className={isTour ? "text-teal-700 underline underline-offset-4" : "transition hover:text-teal-700"}>Scroll tour</Link>
             <Link href="/#patient-guide">Patient Guide</Link>
             <Link href="/#contact">Contact</Link>
           </nav>

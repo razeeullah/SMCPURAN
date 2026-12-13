@@ -135,11 +135,7 @@ export function NumberTicker({ value, suffix = "", className }) {
   const reduce = useReducedMotion();
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setN(value);
-      return;
-    }
+    if (!inView || reduce) return;
     const start = performance.now();
     const dur = 1400;
     let raf;
@@ -151,9 +147,10 @@ export function NumberTicker({ value, suffix = "", className }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, value, reduce]);
+  const display = reduce ? value : n;
   return (
     <span ref={ref} className={className}>
-      {n.toLocaleString("en-US")}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -233,7 +230,7 @@ export function TrustMarquee({ items }) {
 export function useHeroScale() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.4, 0.25]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 0.45]);
   return { ref, scale, opacity };
 }

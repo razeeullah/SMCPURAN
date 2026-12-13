@@ -45,7 +45,7 @@ export default function Footer() {
           </Reveal>
         </div>
         <Reveal from="scale">
-        <p className="wordmark font-display mt-10 select-none text-center" aria-hidden="true">SHIFA</p>
+        <p className="wordmark font-display mt-10 select-none text-center" aria-hidden="true">SHIFA MEDICAL COMPLEX</p>
         </Reveal>
         <div className="mt-6 flex flex-wrap justify-between gap-3 text-xs text-slate-400">
           <span>© 2026 Shifa Medical Complex Puran</span>

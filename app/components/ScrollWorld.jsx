@@ -385,6 +385,20 @@ export default function ScrollWorld() {
         });
     }
 
+    function unloadClip(s, idx) {
+      if (!s.hasClip && !s.video && !s.blobUrl) return;
+      const sceneEl = sceneElsRef.current[idx];
+      if (sceneEl) sceneEl.classList.remove("has-clip");
+      if (s.video && s.video.parentNode) s.video.parentNode.removeChild(s.video);
+      if (s.blobUrl) URL.revokeObjectURL(s.blobUrl);
+      s.video = null;
+      s.blobUrl = null;
+      s.hasClip = false;
+      s.loading = false;
+      s.ready = false;
+      setLoadedClips((c) => Math.max(0, c - 1));
+    }
+
     function layout() {
       stageH = stage.clientHeight || Math.max(420, window.innerHeight - 72);
       laidOutW = window.innerWidth;
@@ -412,10 +426,15 @@ export default function ScrollWorld() {
         if (y >= segments[i].start) ci = i;
       }
 
+      // Prioritize loading the active segment first, then prefetch neighbors
+      loadClip(segments[ci], ci);
+
       for (let i = 0; i < NSEG; i++) {
         const s = segments[i];
-        if (y > s.start - 1.7 * stageH && y < s.end + 1.7 * stageH) {
+        if (i !== ci && y > s.start - 1.5 * stageH && y < s.end + 1.5 * stageH) {
           loadClip(s, i);
+        } else if (i !== ci && (y < s.start - 4.5 * stageH || y > s.end + 4.5 * stageH)) {
+          unloadClip(s, i);
         }
 
         const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
