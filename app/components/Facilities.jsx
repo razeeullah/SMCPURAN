@@ -1,49 +1,172 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { GALLERY } from "../data/hospital";
-import { Reveal } from "./motion";
+import { Icon } from "./UI";
+import { EXTENDED_GALLERY, FACILITIES, GALLERY } from "../data/hospital";
 
-export default function Facilities() {
+function LightboxModal({ items, activeIndex, setActiveIndex }) {
+  const activePhoto = activeIndex !== null ? items[activeIndex] : null;
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setActiveIndex(null);
+      if (e.key === "ArrowRight") setActiveIndex((i) => (i + 1) % items.length);
+      if (e.key === "ArrowLeft")
+        setActiveIndex((i) => (i - 1 + items.length) % items.length);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeIndex, items.length, setActiveIndex]);
+
+  if (!activePhoto) return null;
+
   return (
-    <section id="facilities" className="border-y border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-        <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-700">Inside our hospital</p>
-              <h2 className="font-display text-4xl text-navy sm:text-5xl">See where care happens.</h2>
-            </div>
-            <Link
-              href="/scroll-world"
-              className="border border-navy bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 hover:border-teal-700"
-            >
-              Launch interactive video tour →
-            </Link>
+    <div
+      className="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={activePhoto.caption}
+      onClick={() => setActiveIndex(null)}
+    >
+      <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
+        <div className="lightbox-media">
+          <Image
+            src={activePhoto.src}
+            alt={`${activePhoto.caption} at Shifa Medical Complex`}
+            fill
+            sizes="90vw"
+            className="cover"
+          />
+        </div>
+        <div className="lightbox-bar">
+          <div>
+            <strong>{activePhoto.caption}</strong>
+            <p style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+              {activeIndex + 1} / {items.length} · Shifa Medical Complex, Puran
+            </p>
           </div>
-        </Reveal>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {GALLERY.map((g, i) => (
-            <Reveal key={g.src} delay={(i % 4) * 0.08} from="scale">
-              <figure className="group h-full overflow-hidden border border-slate-200">
-                <div className="overflow-hidden">
-                  <Image
-                    src={g.src}
-                    alt={`${g.caption} at Shifa Medical Complex`}
-                    width={800}
-                    height={500}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="h-56 w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <figcaption className="bg-white p-3 text-sm font-medium">{g.caption}</figcaption>
-              </figure>
-            </Reveal>
+          <div className="lightbox-controls">
+            <button
+              type="button"
+              className="lightbox-btn"
+              aria-label="Previous photo"
+              onClick={() =>
+                setActiveIndex((activeIndex - 1 + items.length) % items.length)
+              }
+            >
+              <Icon type="chevronLeft" size={19} />
+            </button>
+            <button
+              type="button"
+              className="lightbox-btn"
+              aria-label="Next photo"
+              onClick={() => setActiveIndex((activeIndex + 1) % items.length)}
+            >
+              <Icon type="chevronRight" size={19} />
+            </button>
+            <button
+              type="button"
+              className="lightbox-btn"
+              aria-label="Close photo viewer"
+              onClick={() => setActiveIndex(null)}
+            >
+              <Icon type="close" size={19} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Gallery({ items = GALLERY }) {
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  return (
+    <>
+      <div className="grid-4">
+        {items.map((photo, index) => (
+          <button
+            type="button"
+            key={photo.src}
+            className="facility-card-btn"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`View larger photo: ${photo.caption}`}
+          >
+            <article className="photo-card">
+              <div className="photo-card-media">
+                <Image
+                  src={photo.src}
+                  alt={`${photo.caption} at Shifa Medical Complex`}
+                  width={500}
+                  height={320}
+                  sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw"
+                />
+              </div>
+              <div
+                className="photo-card-body"
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "14px 16px",
+                }}
+              >
+                <h3 style={{ fontSize: "0.96rem" }}>{photo.caption}</h3>
+                <Icon type="search" size={16} />
+              </div>
+            </article>
+          </button>
+        ))}
+      </div>
+
+      <LightboxModal
+        items={items}
+        activeIndex={activeIndex}
+        setActiveIndex={setActiveIndex}
+      />
+    </>
+  );
+}
+
+export default function Facilities({ full = false }) {
+  return (
+    <section id="facilities" className="section wrap">
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">Hospital environment</p>
+          <h2>Featured Facilities</h2>
+          <p className="lede">
+            Authentic photographs of Shifa Medical Complex in Puran. Click any photo to enlarge.
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: "18px", alignItems: "center", flexWrap: "wrap" }}>
+          <Link href="/scroll-world" className="view-all-link">
+            3D Video Tour <Icon type="arrow" size={16} />
+          </Link>
+          {!full && (
+            <Link href="/facilities" className="view-all-link">
+              All Facilities <Icon type="arrow" size={16} />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <Gallery items={full ? EXTENDED_GALLERY : GALLERY} />
+
+      {full && (
+        <div className="grid-3" style={{ marginTop: "36px" }}>
+          {FACILITIES.map((facility) => (
+            <article className="service-card" key={facility.key}>
+              <h3>{facility.name}</h3>
+              <p>{facility.description}</p>
+            </article>
           ))}
         </div>
-        <Reveal delay={0.1}>
-          <p className="mt-6 text-sm text-slate-500">Images show actual hospital facilities, not necessarily specialty-specific treatment rooms.</p>
-        </Reveal>
-      </div>
+      )}
     </section>
   );
 }

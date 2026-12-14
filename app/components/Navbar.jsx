@@ -1,88 +1,147 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { CONTACT, SERVICES } from "../data/hospital";
+import { CONTACT, HOSPITAL, whatsappLink } from "../data/hospital";
+import { Icon } from "./UI";
+
+const links = [
+  ["/", "Home"],
+  ["/about", "About"],
+  ["/departments", "Departments"],
+  ["/doctors", "Doctors"],
+  ["/facilities", "Facilities"],
+  ["/contact", "Contact"],
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const isTour = pathname === "/scroll-world";
+  const path = usePathname();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <>
-      <div className="bg-navy text-white text-xs sm:text-sm">
-        <div className="mx-auto flex max-w-7xl justify-between gap-4 px-4 py-2.5 sm:px-6">
-          <span className="font-semibold">
-            24/7 Emergency:{" "}
-            <a className="underline underline-offset-2" href={CONTACT.phoneHref}>
-              {CONTACT.phoneDisplay}
-            </a>
+      <div className="utility">
+        <div className="wrap utility-inner">
+          <span>
+            <Icon type="pin" size={14} /> Main Mingora Road, Bangalai, Aloch Puran, Shangla
           </span>
-          <span className="hidden text-slate-300 sm:block">Puran, Shangla, Khyber Pakhtunkhwa</span>
-          <a className="underline underline-offset-2" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">
-            Facebook
+          <a href={CONTACT.phoneHref}>
+            <Icon type="phone" size={14} /> 24/7 Emergency &amp; Reception: {CONTACT.phoneDisplay}
           </a>
         </div>
       </div>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/images/logo.jpg" alt="Shifa Medical Complex logo" width={44} height={44} className="h-11 w-11 rounded-full border border-slate-200 bg-white object-contain" />
-            <span className="leading-tight">
-              <b className="block text-base text-navy sm:text-lg">Shifa Medical Complex</b>
-              <small className="block text-[10px] uppercase tracking-[.2em] text-slate-500">Puran, Shangla</small>
+
+      <header className="site-header">
+        <div className="wrap nav-inner">
+          <Link className="brand" href="/" onClick={() => setOpen(false)}>
+            <Image
+              src={HOSPITAL.logo}
+              width={44}
+              height={44}
+              alt="Shifa Medical Complex logo"
+              priority
+            />
+            <span>
+              <strong>Shifa Medical Complex</strong>
+              <small>PURAN · SHANGLA</small>
             </span>
           </Link>
-          <nav aria-label="Primary navigation" className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
-            <div className="group relative">
-              <button type="button" className="py-2">Departments</button>
-              <div className="absolute left-0 top-full z-50 hidden w-[520px] border border-slate-200 bg-white p-6 shadow-xl group-hover:block group-focus-within:block">
-                <div className="grid grid-cols-2 gap-3 text-sm font-normal">
-                  {SERVICES.slice(0, 8).map((s) => (
-                    <Link key={s.name} href="/#services" className="block py-1">
-                      <b className="block text-navy">{s.name}</b>
-                      <span className="text-xs text-slate-500">{s.description}</span>
-                    </Link>
-                  ))}
-                </div>
-                <div className="mt-5 flex items-center justify-between border-t border-slate-200 pt-4">
-                  <span className="text-sm text-slate-500">Emergency open 24/7</span>
-                  <Link href="/#booking" className="bg-navy px-4 py-2 text-sm font-semibold text-white">
-                    Book appointment
-                  </Link>
-                </div>
+
+          <nav aria-label="Main navigation" className="desktop-nav">
+            {links.map(([href, label]) => {
+              const isCurrent =
+                href === "/"
+                  ? path === "/"
+                  : path === href || path.startsWith(href + "/");
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={isCurrent ? "page" : undefined}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="nav-actions">
+            <Link
+              href="/doctors"
+              className="nav-search-btn"
+              aria-label="Search doctors"
+              title="Search doctors"
+            >
+              <Icon type="search" size={18} />
+            </Link>
+            <a
+              className="btn btn-primary nav-appointment"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book Appointment
+            </a>
+            <button
+              type="button"
+              className="menu-toggle"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            >
+              <span>{open ? "Close" : "Menu"}</span>
+              <Icon type={open ? "close" : "plus"} size={17} />
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav
+            id="mobile-menu"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+          >
+            <div className="wrap">
+              {links.map(([href, label]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              ))}
+              <Link href="/patient-guide" onClick={() => setOpen(false)}>
+                Patient Guide
+              </Link>
+              <Link href="/appointments" onClick={() => setOpen(false)}>
+                Request Preferred Time
+              </Link>
+              <div className="mobile-nav-cta">
+                <a
+                  className="btn btn-primary"
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  Book via WhatsApp
+                </a>
               </div>
             </div>
-            <Link href="/#services">Services</Link>
-            <Link href="/#doctors">Doctors</Link>
-            <Link href="/#facilities">Facilities</Link>
-            <Link href="/scroll-world" className={isTour ? "text-teal-700 underline underline-offset-4" : "transition hover:text-teal-700"}>Scroll tour</Link>
-            <Link href="/#patient-guide">Patient Guide</Link>
-            <Link href="/#contact">Contact</Link>
           </nav>
-          <Link href="/#booking" className="hidden bg-navy px-5 py-3 text-sm font-semibold text-white sm:inline-block">
-            Book appointment
-          </Link>
-          <button
-            className="border border-slate-300 px-3 py-2 text-sm font-semibold lg:hidden"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-          >
-            Menu
-          </button>
-        </div>
-        {open && (
-          <div className="space-y-3 border-t border-slate-200 px-6 py-4 text-sm font-semibold lg:hidden">
-            <Link className="block" href="/#services" onClick={() => setOpen(false)}>Services</Link>
-            <Link className="block" href="/#doctors" onClick={() => setOpen(false)}>Doctors</Link>
-            <Link className="block" href="/#facilities" onClick={() => setOpen(false)}>Facilities</Link>
-            <Link className="block" href="/scroll-world" onClick={() => setOpen(false)}>Scroll tour</Link>
-            <Link className="block" href="/#patient-guide" onClick={() => setOpen(false)}>Patient Guide</Link>
-            <Link className="block" href="/#booking" onClick={() => setOpen(false)}>Book appointment</Link>
-            <Link className="block" href="/#contact" onClick={() => setOpen(false)}>Contact</Link>
-          </div>
         )}
       </header>
     </>

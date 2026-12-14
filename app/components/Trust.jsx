@@ -1,38 +1,70 @@
 import Link from "next/link";
-import { Reveal } from "./motion";
+import { Icon } from "./UI";
+import { appointmentFor } from "../data/hospital";
 
 export default function Trust() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-5 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-3">
-      <Reveal from="left">
-        <div className="h-full bg-navy p-8 text-white">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-200">In the news</p>
-          <h3 className="font-display text-2xl leading-snug">Quintuplets born at Shifa Medical Complex</h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            On 1 November 2026, Dawn reported that a woman gave birth to five babies, three boys and two girls, at Shifa Medical Complex in Banglay, Puran. Mother and babies were in good health.
-          </p>
-          <a className="mt-5 inline-block text-sm font-semibold underline underline-offset-4" href="https://www.dawn.com/news/2041262" target="_blank" rel="noopener noreferrer">Read the Dawn report, 1 Nov 2026</a>
+    <section className="section wrap">
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">Verified credentials &amp; news</p>
+          <h2>Patient Trust &amp; Transparency</h2>
         </div>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <div className="h-full border border-slate-200 p-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-700">Licensed</p>
-          <h3 className="font-display text-2xl leading-snug text-navy">KP Health Care Commission licensed</h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">
+        <Link href="/resources" className="view-all-link">
+          View All <Icon type="arrow" size={16} />
+        </Link>
+      </div>
+
+      <div className="grid-3">
+        <article className="trust-card trust-card-navy">
+          <p className="eyebrow" style={{ marginBottom: 0 }}>
+            In the news
+          </p>
+          <h3>Quintuplets born at Shifa Medical Complex</h3>
+          <p>
+            On 1 November 2026, Dawn reported that a woman gave birth to five babies—three boys and two girls—at Shifa Medical Complex in Banglay, Puran. Mother and babies were in good health.
+          </p>
+          <a
+            className="card-link"
+            href="https://www.dawn.com/news/2041262"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the Dawn report, 1 Nov 2026 <Icon type="external" size={15} />
+          </a>
+        </article>
+
+        <article className="trust-card">
+          <p className="eyebrow" style={{ marginBottom: 0 }}>
+            Licensed
+          </p>
+          <h3>KP Health Care Commission licensed</h3>
+          <p>
             Shifa Medical Complex, Mingora Road, Bingalai, Puran, Shangla. Licensed hospital, 30 beds, licence 01-00129/26, active until 3 Feb 2029.
           </p>
-        </div>
-      </Reveal>
-      <Reveal delay={0.2} from="right">
-        <div className="h-full border border-slate-200 p-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-teal-700">Patient support</p>
-          <h3 className="font-display text-2xl leading-snug text-navy">Sehat Card Plus counter</h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">
-            A dedicated Sehat Card Plus counter in the hospital. Contact reception to ask about eligibility, documentation and covered services. Coverage must be confirmed.
+          <Link className="card-link" href="/contact">
+            Contact reception <Icon type="arrow" size={15} />
+          </Link>
+        </article>
+
+        <article className="trust-card">
+          <p className="eyebrow" style={{ marginBottom: 0 }}>
+            Patient support
           </p>
-          <Link className="mt-5 inline-block text-sm font-semibold text-teal-700 underline underline-offset-4" href="#booking">Ask about Sehat Card</Link>
-        </div>
-      </Reveal>
+          <h3>Sehat Card Plus counter</h3>
+          <p>
+            A dedicated Sehat Card Plus facilitation counter in the hospital. Contact reception to confirm eligibility, documentation, and covered services.
+          </p>
+          <a
+            className="card-link"
+            href={appointmentFor("Sehat Card Plus information")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask about Sehat Card <Icon type="arrow" size={15} />
+          </a>
+        </article>
+      </div>
     </section>
   );
 }

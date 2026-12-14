@@ -1,55 +1,66 @@
 import Link from "next/link";
-import { CONTACT, SERVICES } from "../data/hospital";
-import { Reveal } from "./motion";
+import { CONTACT, SERVICES, mapUrl, slug } from "../data/hospital";
 
 export default function Footer() {
+  const footerServices = SERVICES.slice(0, 6);
+
   return (
-    <footer id="contact" className="bg-navy-dark text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6">
-        <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-4">
-          <Reveal>
+    <footer id="contact" className="footer">
+      <div className="wrap">
+        <div className="footer-grid">
           <div>
-            <p className="font-display mb-3 text-xl text-white">Shifa Medical Complex</p>
-            <p className="text-sm leading-relaxed">Your health is our priority. Specialist consultations, diagnostics, inpatient and outpatient care in Puran, Shangla.</p>
-            <p className="mt-4 text-sm font-semibold text-teal-200">Emergency open 24/7</p>
+            <Link href="/" className="footer-brand-title">
+              Shifa Medical Complex
+            </Link>
+            <p>
+              Your health is our priority. Specialist consultations, diagnostics, inpatient and outpatient care in Puran, Shangla.
+            </p>
+            <p className="footer-emergency-note">Emergency open 24/7</p>
           </div>
-          </Reveal>
-          <Reveal delay={0.08}>
+
           <div>
-            <p className="mb-3 font-semibold text-white">Services</p>
-            <ul className="space-y-2 text-sm">{SERVICES.slice(0, 6).map((s) => <li key={s.name}><Link href="/#services">{s.name}</Link></li>)}</ul>
+            <h3>Services</h3>
+            {footerServices.map((s) => (
+              <Link key={s.name} href={`/departments/${slug(s.name)}`}>
+                {s.name}
+              </Link>
+            ))}
           </div>
-          </Reveal>
-          <Reveal delay={0.16}>
+
           <div>
-            <p className="mb-3 font-semibold text-white">Patients</p>
-            <ul className="space-y-2 text-sm">
-              <li><Link href="/#booking">Book appointment</Link></li>
-              <li><Link href="/#doctors">Find a doctor</Link></li>
-              <li><Link href="/#patient-guide">Patient guide</Link></li>
-              <li><Link href="/#facilities">Facilities</Link></li>
-              <li><Link href="/scroll-world">Scroll tour</Link></li>
-            </ul>
+            <h3>Patients</h3>
+            <Link href="/appointments">Book appointment</Link>
+            <Link href="/doctors">Find a doctor</Link>
+            <Link href="/patient-guide">Patient guide</Link>
+            <Link href="/facilities">Facilities</Link>
+            <Link href="/scroll-world">Scroll tour</Link>
           </div>
-          </Reveal>
-          <Reveal delay={0.24}>
+
           <div>
-            <p className="mb-3 font-semibold text-white">Contact</p>
-            <ul className="space-y-2 text-sm">
-              <li>{CONTACT.address}</li>
-              <li><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></li>
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={CONTACT.facebook}>Facebook</a></li>
-            </ul>
+            <h3>Contact</h3>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="footer-address">
+              {CONTACT.address}
+            </a>
+            <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
           </div>
-          </Reveal>
         </div>
-        <Reveal from="scale">
-        <p className="wordmark font-display mt-10 select-none text-center" aria-hidden="true">SHIFA MEDICAL COMPLEX</p>
-        </Reveal>
-        <div className="mt-6 flex flex-wrap justify-between gap-3 text-xs text-slate-400">
-          <span>© 2026 Shifa Medical Complex Puran</span>
-          <span>Verify credentials, OPD, licensing and services before relying on this site.</span>
+
+        <p className="wordmark" aria-hidden="true">
+          SHIFA MEDICAL COMPLEX
+        </p>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Shifa Medical Complex Puran</span>
+          <div className="footer-bottom-links">
+            <span>
+              Verify credentials, OPD, licensing and services before relying on this site.
+            </span>
+            <Link href="/privacy">Privacy Policy</Link>
+          </div>
         </div>
       </div>
     </footer>
